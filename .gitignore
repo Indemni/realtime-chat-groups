@@ -1,0 +1,5 @@
+node_modules/
+.env
+.env.*
+.firebaserc
+functions/serviceAccount.json
