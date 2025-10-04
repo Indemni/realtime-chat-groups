@@ -1,0 +1,22 @@
+{
+  "name": "functions",
+  "private": true,
+  "description": "Cloud Functions (emulator-first) for the realtime-chat-groups demo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "engines": {
+    "node": "18"
+  },
+  "scripts": {
+    "serve": "firebase emulators:start --only functions,firestore,auth",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-admin": "^11.10.1",
+    "firebase-functions": "^4.4.1",
+    "uuid": "^9.0.1"
+  },
+  "overrides": {
+    "@firebase/util": "1.12.1"
+  }
+}
