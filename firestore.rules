@@ -1,40 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{db}/documents {
-
-    function signedIn() { return request.auth != null; }
-
-    match /GroupChats/{groupNumber} {
-      allow read, list: if signedIn() && isMember(groupNumber);
-      allow update: if signedIn() && isMember(groupNumber);
-      allow create: if signedIn() && isOwner(groupNumber);
-      allow delete: if signedIn() && isOwner(groupNumber);
-
-      function isOwner(groupNumber) {
-        return request.auth.token.userNumber == int(groupNumber);
-      }
-      function isMember(groupNumber) {
-        if (isOwner(groupNumber)) return true;
-        return exists(/databases/$(db)/documents/GroupChats/$(groupNumber)) &&
-          request.auth.token.userNumber in
-            (get(/databases/$(db)/documents/GroupChats/$(groupNumber)).data.groupMembers.map(m => m.userNumber));
-      }
-    }
-
-    match /Users/{userNumber}/PublicHiddenPrivateWritable/0/Inbox/0 {
-      allow read, update: if signedIn() && request.auth.token.userNumber == int(userNumber);
-      allow create, delete: if false;
-    }
-
-    match /Users/{userNumber}/Readonly/{docId} {
-      allow read: if signedIn();
-      allow write: if false;
-    }
-
-    match /Users/{userNumber}/PublicReadonlyPrivateWritable/{docId} {
-      allow read: if signedIn();
-      allow update: if signedIn() && request.auth.token.userNumber == int(userNumber);
-      allow create, delete: if false;
+  match /databases/{database}/documents {
+    // allow everything in the emulator
+    match /{document=**} {
+      allow read, write: if true;
     }
   }
 }

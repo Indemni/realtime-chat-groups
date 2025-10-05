@@ -1,5 +1,13 @@
 node_modules/
 .env
 .env.*
-.firebaserc
 functions/serviceAccount.json
+
+# Firebase emulator logs / artifacts
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+.emulator-state/
+.firebase/
+.functions-logs/
