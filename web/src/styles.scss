@@ -1,0 +1,1522 @@
+$body-bg: #000;
+$body-color: #f8f8f8;
+$primary: #444;
+$body-secondary-bg: #545454;
+$link-color: #0dcaf0;
+
+$box-shadow: 0 .5rem 1rem rgba(255, 255, 255, .15);
+$box-shadow-sm: 0 .125rem .25rem rgba(255, 255, 255, .075);
+$box-shadow-lg: 0 1rem 3rem rgba(255, 255, 255, .175);
+$box-shadow-inset: inset 0 1px 2px rgba(255, 255, 255, .075);
+
+$border-color-translucent: rgba(255, 255, 255, .375);
+
+// New Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&display=swap');
+
+@font-face {
+  font-family: 'RoadRage';
+  src: url('../assets/RoadRage.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+// Width breakpoint well past 1440p dimensions
+$screen-large-width-min: 2800px;
+
+// Height breakpoint well past 1440p dimensions
+$screen-xl-height-min: 1600px;
+
+// Height breakpoint near 1440p dimensions - guestimating based on minimized viewport
+$screen-large-height-min: 1220px;
+
+// Height breakpoint 1080p dimensions - guestimating based on minimized viewport
+$screen-height-min: 948px;
+
+// Width breakpoint from Tablet & Mobile
+$screen-small-width-max: 768px;
+
+// Mixins
+@mixin sm-height {
+  @media (max-height: #{$screen-height-min}) {
+    @content;
+  }
+}
+
+@mixin sm-width {
+  @media (max-width: #{$screen-small-width-max}) {
+    @content;
+  }
+}
+
+@mixin large-width {
+  @media (min-width: #{$screen-large-width-min}) {
+    @content;
+  }
+}
+
+@mixin xl-height {
+  @media (min-height: #{$screen-xl-height-min}) {
+    @content;
+  }
+}
+
+@mixin large-height {
+  @media (min-height: #{$screen-large-height-min}) {
+    @content;
+  }
+}
+
+// Includes For Breakpoints / Mixins
+.container {
+  overflow-y: auto;
+
+  @include sm-height {
+    overflow-y: auto;
+  }
+
+  @include sm-width {
+    overflow-y: auto;
+  }
+
+  @include large-width {
+    align-items: center !important;
+  }
+
+
+  @include xl-height {
+    align-items: center !important;
+  }
+}
+
+// Other top-level html styling and imports.
+@import "../node_modules/bootstrap/scss/bootstrap.scss";
+@import "./messagebox";
+
+#root {
+  background: linear-gradient(180deg, #000, #1c1c1c 23%, #333);
+  color: #fdf7ee;
+}
+
+body {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-repeat: repeat;
+  background-position: center;
+  background-size: auto;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+.modal-header .btn-close {
+  background-color: white;
+}
+
+.glow {
+  box-shadow: 0 0 20px rgba(#d4d4d4, .15);
+}
+
+textarea {
+  font-size: 1.1em !important;
+  color: rgba(4, 4, 4, .782);
+  padding: 10px;
+  font-weight: 620;
+  outline: none;
+}
+
+// For Dropdown menu items globally
+.dropdown-item:focus,
+.dropdown-item:hover {
+  background-color: #5b5b5b;
+  color: var(--bs-dropdown-link-hover-color);
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 100%;
+    max-height: 95%;
+  }
+}
+
+// NavBar Specific - idk why this is when it switch to a drop-down.
+@media (max-width: 990px) {
+  .remove-for-mobile-nav {
+    display: none !important;
+  }
+
+  .remove-margin-for-mobile-nav {
+    margin: 0 !important;
+  }
+}
+
+@media (min-width: 990px) {
+  .remove-for-tablet-and-desktop {
+    display: none !important;
+  }
+}
+
+@media (min-height: 480px) {
+  .container {
+    max-width: 100%;
+    max-height: 95%;
+    padding-left: 2em;
+    padding-right: 2em;
+  }
+}
+
+@media (min-height: 948px) {
+  .container {
+    max-width: 100%;
+    max-height: 95%;
+  }
+}
+
+@media only screen and (min-height: 480px) and (max-height: 948px) {
+  .change-padding-tablet.btn {
+    padding: .4em !important;
+    font-size: 1.1em !important;
+  }
+
+  .margin-left-2half-mobile {
+    margin-left: 2.5em !important;
+  }
+}
+
+@media only screen and (min-height: 1220px) {
+  // .col{
+  //     height: 95% !important;
+  // }
+
+  // .home-notifications-height-large-screens {
+  //     height: 900px !important;
+  // }
+}
+
+@media only screen and (min-width: 1440px) {
+  .sidebar-width-large {
+    max-width: 350px !important;
+  }
+}
+
+// Specific to Home Profile Search Bar
+@media only screen and (min-width: 768px) and (max-width: 1350px) {
+  .home-profile-search-medium-screen {
+    width: 130px !important;
+    margin-left: .5em !important;
+  }
+
+  .home-profile-add-friend-medium-screen {
+    padding: .25em !important;
+  }
+}
+
+// *** DEMO & Waitlist Specific & GamePage - currently optimized for mobile
+// this fixes display for desktop
+@media only screen and (min-width: 768px) and (max-width: 4000px) {
+  .increase-demo-instruction-font-desktop {
+    font-size: 1.2em !important;
+  }
+
+  .desktop-change-width-lfgposts-lookingMessage-900 {
+    width: 900px !important;
+  }
+
+  .change-demo-gamer-profile-objective-comms-commitment {
+    align-items: center !important;
+    justify-content: space-around !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    font-size: 1.2em !important;
+  }
+
+  .desktop-display-flex-column {
+    flex-direction: column !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .desktop-margin-top-1 {
+    margin-top: 1em !important;
+  }
+
+  .desktop-increase-demo-gamer-profile-text-size {
+    font-size: 1.4em !important;
+  }
+
+  .desktop-increase-font-1-quarter {
+    font-size: 1.25em !important;
+  }
+
+  .desktop-increase-posted-time-demo-gamer-profile {
+    font-size: 1.3em !important;
+  }
+
+  .desktop-margin-left-5em {
+    margin-left: 5em !important;
+  }
+
+  .desktop-no-margin-x {
+    margin-left: 0em !important;
+    margin-right: 0em !important;
+  }
+
+  .desktop-width-max-content {
+    width: max-content !important;
+  }
+
+  .desktop-width-200 {
+    width: 200px !important;
+  }
+}
+
+// * Columns are just acting weird in this range.
+@media only screen and (min-width: 769px) and (max-width: 1700px) {
+  .col-9 {
+    flex: 1 !important;
+  }
+}
+
+// Specific to Inbox & Explore for Mobile
+@media only screen and (min-width: 250px) and (max-width: 768px) {
+  .message-width-mobile {
+    width: 200px !important;
+  }
+}
+
+@media only screen and (min-width: 250px) and (max-width: 500px) {
+  .chat-alt-div-size-mobile {
+    width: 270px !important;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1080px) {
+  .max-width-chat-messages-tablet {
+    max-width: 240px !important;
+  }
+
+  .width-auto-tablet {
+    width: auto !important;
+  }
+
+  .font-size-75-tablet {
+    font-size: .75em !important;
+  }
+}
+
+@media only screen and (min-width: 1080px) and (max-width: 1600px) {
+  .max-width-chat-messages-laptop {
+    max-width: 400px !important;
+  }
+}
+
+// AskAGamer Media Queries
+@media only screen and (min-width: 250px) and (max-width: 1080px) {
+  .ask-a-gamer-explore-flex-column-mobile {
+    flex-direction: column !important;
+  }
+
+  .ask-a-gamer-explore-margin-right-left-0-tablet {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1080px) {
+  img.ask-a-gamer-explore-image-tablet {
+    width: 475px !important;
+  }
+}
+
+@media only screen and (min-width: 250px) and (max-width: 1350px) {
+
+  .ask-a-gamer-profile-mastered-games-tablet {
+    flex-direction: column !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+}
+
+@media only screen and (min-width: 250px) and (max-width: 768px) {
+
+  .ask-a-gamer-profile-containers-mobile {
+    padding-right: 3.5em !important;
+    padding-left: 1em !important;
+    padding-top: 1em !important;
+    padding-bottom: 1em !important;
+    width: 370px !important;
+    margin-left: -.6em !important;
+  }
+
+  .game-page-post-containers-mobile {
+    padding-right: 1.5em !important;
+    padding-left: 2em !important;
+    padding-top: 1em !important;
+    padding-bottom: 1em !important;
+    margin-left: -.6em !important;
+  }
+
+  .ask-a-gamer-profile-padding-right-1-mobile {
+    padding-right: 1em !important;
+    padding-left: 1em !important;
+  }
+
+  .ask-a-gamer-profile-margins-game-spotlight-mobile {
+    // margin-right: .5em !important;
+    margin-left: 0 !important;
+    margin-top: .5em !important;
+  }
+}
+
+@media only screen and (min-width: 250px) and (max-width: 550px) {}
+
+@media only screen and (min-width: 250px) and (max-width: 768px) {
+  .ask-a-gamer-explore-margin-padding-right-left-0-mobile {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .ask-a-gamer-explore-margin-right-0-mobile {
+    margin-right: 0 !important;
+  }
+
+  .ask-a-gamer-explore-padding-left-right-halfem-mobile {
+    padding-left: .5em !important;
+    padding-right: .5em !important;
+  }
+}
+
+// Mobile Media Queries
+@media only screen and (min-width: 250px) and (max-width: 768px) {
+  .remove-for-mobile {
+    display: none !important;
+  }
+
+  .navbar-image-container-mobile {
+    width: 75%;
+    text-align: end;
+  }
+
+  .home-parent-container-center-mobile {
+    justify-content: center !important;
+  }
+
+  .sidebar-message-mobile-width {
+    min-width: 130px !important;
+  }
+
+  .visit-profile-button-mobile {
+    font-weight: 500 !important;
+    font-size: 1em !important;
+    padding: .5em;
+    text-wrap: pretty;
+    width: 240px !important;
+    text-align: center;
+  }
+
+  .social-personal-visit-profile-button-mobile {
+    font-weight: 500 !important;
+    font-size: 1em !important;
+    padding: .5em;
+    text-wrap: pretty;
+    width: 145px !important;
+    text-align: center;
+  }
+
+  .messages-info-width-mobile {
+    width: 68px !important;
+  }
+
+  .style-for-mobile {
+    margin-left: 0 !important;
+    font-size: .8em !important;
+    text-wrap: balance !important;
+  }
+
+  .home-content-width-mobile {
+    width: 350px !important;
+    padding: 1em !important;
+  }
+
+  .home-parent-container-mobile {
+    padding-bottom: 4em !important;
+  }
+
+  .home-input-width-mobile {
+    width: 100px !important;
+    margin-left: 1em !important;
+  }
+
+  .home-flex-mobile {
+    display: flex !important;
+  }
+
+  .home-profile-font-mobile.btn {
+    font-size: .6em !important;
+  }
+
+  .home-profile-content-font-mobile {
+    padding-top: 2em !important;
+    font-size: 1em !important;
+    margin-top: 0 !important;
+  }
+
+  .home-notifications-container-mobile {
+    margin-left: 0em !important;
+  }
+
+  .home-notifications-info-text-mobile {
+    width: 95% !important;
+    font-size: .9em !important;
+    padding-right: 1em !important;
+    border-right: none !important;
+  }
+
+  .home-notifications-body-text-mobile {
+    margin-left: 0em !important;
+    padding-left: 0em !important;
+    padding-right: 0em !important;
+    align-items: flex-start !important;
+    width: 250px !important;
+    font-size: .9em !important;
+    margin-top: 1em !important;
+    margin-bottom: 1em !important;
+  }
+
+  .home-sidebar-row-mobile {
+    flex-direction: row !important;
+    width: 460px !important;
+    height: auto !important;
+  }
+
+  .home-sidebar-image-mobile {
+    height: 200px !important
+  }
+
+}
+
+// Tablet Media Queries
+@media only screen and (min-width: 768px) and (max-width: 1080px) {
+  .sidebar-medium-width {
+    min-width: 300px !important;
+  }
+
+  .sidebar-search-medium-width {
+    min-width: 100px !important;
+  }
+
+  .remove-margin-left-medium {
+    margin-left: 0 !important;
+  }
+
+  .visit-profile-button-medium {
+    font-size: .8em !important;
+    padding: .5em !important;
+  }
+}
+
+// Generic Media Queries
+@media only screen and (min-width: 1920px) {
+  .chat-inbox-width-max {
+    width: 1350px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .row {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+.nav-link.active {
+  color: #f8f8f8 !important;
+}
+
+.nav-link {
+  font-weight: 600;
+  font-size: 1.3em;
+  text-decoration: underline;
+  margin-top: -.2em;
+}
+
+.progress {
+  background: rgb(12, 12, 12, .7);
+  color: #615d5d97;
+}
+
+.progress-bar {
+  background-color: #9d9696;
+  color: rgba(18, 17, 17, 0.92);
+  font-size: .9em;
+}
+
+.asset-tab-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.list-group-item {
+  background-color: #1212126b;
+  border-top: 1px solid #dee2e6;
+  border-width: 1px;
+  border-bottom: 1px solid #dee2e6;
+
+}
+
+.list-group-item+.list-group-item {
+  border: 1px solid #dee2e6;
+  border-width: 1px;
+
+}
+
+.list-group-item+.list-group-item.active {
+  margin-top: .5em;
+  margin-bottom: .5em;
+
+}
+
+.list-group-item-action {
+  text-align: center;
+}
+
+.asset-tab-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+.asset-tab-scrollbar::-webkit-scrollbar-track {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3)
+}
+
+.asset-tab-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #dee2e6;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+
+}
+
+.games-tab-button.btn {
+  background-color: #312f2f94;
+}
+
+.games-tab-button.btn:hover {
+  background: rgba(250, 250, 250, 0.2);
+}
+
+.notifications-tab-button.btn {
+  background-color: #4d4d4f4f;
+}
+
+.notifications-tab-button.btn:hover {
+  background: rgba(250, 250, 250, 0.2)
+}
+
+.new-home-profile-flex-between {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75em;
+}
+
+a.home-profile-anchor-remove {
+  color: transparent
+}
+
+.home-profile-placeholder {
+  &::placeholder {
+    color: #ede7e7e5;
+    font-weight: 200;
+    font-size: .9em
+  }
+}
+
+@keyframes inbox-new-message {
+  from {
+    box-shadow: 0 0 10px -10px #efefefcf;
+  }
+
+  to {
+    box-shadow: 0 0px 5px 2px #efefefcf;
+  }
+}
+
+@keyframes notification-new-message {
+  from {
+    box-shadow: 0 0 10px -10px #efefefcf;
+  }
+
+  to {
+    box-shadow: 0 -1px 5px 2px #efefefcf;
+  }
+}
+
+// ChatInbox New Messages Stlying
+.chat-inbox-new-message {
+  font-style: italic;
+  font-weight: 500;
+  font-size: .7em;
+  text-shadow: 0 0 5px #ffeded;
+  border: 1px solid #dee2e6;
+  padding-right: .5em;
+  padding-top: 3px;
+  vertical-align: middle;
+  margin-left: 1.5em;
+}
+
+.accordion-button {
+  background-color: #312f2f21;
+}
+
+.btn-check:checked+.btn {
+  background-color: #8b8888bf;
+}
+
+.explore-games-background {
+  border-radius: 10px;
+
+  &:hover {
+    background-color: rgba(250, 250, 250, 0.2);
+  }
+}
+
+@keyframes game-details-play {
+  from {
+    box-shadow: 0 0 10px -10px #1e1e1e;
+  }
+
+  to {
+    box-shadow: 0 -1px 7px 3px #1e1e1e;
+  }
+}
+
+// New Features text animation on LandingPage - credit: https://codepen.io/liuzenan/pen/VwLxPe
+
+@keyframes landing-shimmer {
+  0% {
+    background-position: -23rem top;
+  }
+
+  70% {
+    background-position: 23rem top;
+  }
+
+  100% {
+    background-position: 23rem top;
+  }
+}
+
+// Loading Symbol for LandingPage
+
+@keyframes lds-ellipsis1 {
+  0% {
+    transform: scale(0);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lds-ellipsis3 {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes lds-ellipsis2 {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(24px, 0);
+  }
+}
+
+@keyframes home-next-steps-tab {
+  from {
+    box-shadow: 0 0 10px -10px #fbdb7bfa;
+  }
+
+  to {
+    box-shadow: 1px -2px 2px 0px #fbdb7bfa;
+  }
+}
+
+hr.ask-a-gamer-answer-spotlight-hr {
+  border: double !important;
+  opacity: .8;
+  color: #808183;
+}
+
+// credit: https://codepen.io/bennettfeely/pen/nZXRyJ
+@import url(https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Roboto:ital,wght@1,900&display=swap);
+
+@keyframes smoky {
+  60% {
+    text-shadow: 0 0 40px whitesmoke;
+  }
+
+  to {
+    transform:
+      translate3d(15rem, -8rem, 0) rotate(-40deg) skewX(70deg) scale(1.5);
+    text-shadow: 0 0 20px whitesmoke;
+    opacity: 0;
+  }
+}
+
+@keyframes smoky-mirror {
+  60% {
+    text-shadow: 0 0 40px whitesmoke;
+  }
+
+  to {
+    transform:
+      translate3d(18rem, -8rem, 0) rotate(-40deg) skewX(-70deg) scale(2);
+    text-shadow: 0 0 20px whitesmoke;
+    opacity: 0;
+  }
+}
+
+@keyframes smoky {
+  60% {
+    text-shadow: 0 0 40px whitesmoke;
+  }
+
+  to {
+    transform:
+      translate3d(15rem, -8rem, 0) rotate(-40deg) skewX(70deg) scale(1.5);
+    text-shadow: 0 0 20px whitesmoke;
+    opacity: 0;
+  }
+}
+
+@keyframes smoky-mirror {
+  60% {
+    text-shadow: 0 0 40px whitesmoke;
+  }
+
+  to {
+    transform:
+      translate3d(18rem, -8rem, 0) rotate(-40deg) skewX(-70deg) scale(2);
+    text-shadow: 0 0 20px whitesmoke;
+    opacity: 0;
+  }
+}
+
+@keyframes smoky {
+  60% {
+    text-shadow: 0 0 40px whitesmoke;
+  }
+
+  to {
+    transform:
+      translate3d(15rem, -8rem, 0) rotate(-40deg) skewX(70deg) scale(1.5);
+    text-shadow: 0 0 20px whitesmoke;
+    opacity: 0;
+  }
+}
+
+@keyframes smoky-mirror {
+  60% {
+    text-shadow: 0 0 40px whitesmoke;
+  }
+
+  to {
+    transform:
+      translate3d(18rem, -8rem, 0) rotate(-40deg) skewX(-70deg) scale(2);
+    text-shadow: 0 0 20px whitesmoke;
+    opacity: 0;
+  }
+}
+
+@keyframes blinking-tab-animation {
+  from {
+    box-shadow: 0 0 10px -10px #efefefcf;
+    visibility: hidden;
+  }
+
+  to {
+    box-shadow: 0 0px 5px 2px #efefefcf;
+    color: #dee2e6;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes blinking-nav-animation {
+  from {
+    box-shadow: 0 0 10px -10px #efefefcf;
+    visibility: hidden;
+  }
+
+  to {
+    box-shadow: 0 -1px 7px 3px #efefefcf;
+    color: #dee2e6;
+  }
+}
+
+// Animation to fade in all pages and components
+.page-fade-animation {
+  animation: fade-in-page 1.3s ease-in
+}
+
+// Sets opacity to 0 of HomePage during this.stat.fadeOutAnimation: true
+.page-fade-out-animation {
+  animation: fade-out-page 5s forwards
+}
+
+// ChatInbox messages fade-in animation
+.chat-inbox-fade-animation {
+  animation: fade-in-page .6s ease-in
+}
+
+// VisitingHomePage requires a long animation, because of the params.
+.visting-home-page-fade-animation {
+  animation: fade-in-page 1.8s ease-in
+}
+
+.nav-fade-animation {
+  animation: fade-in-nav 1.3s ease-in
+}
+
+@keyframes fade-in-page {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out-page {
+  0% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: .75;
+  }
+
+  50% {
+    opacity: .5;
+  }
+
+  75% {
+    opacity: .25;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-nav {
+  0% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+// Loading animation for Inbox
+// but this animation could be used anywhere, so it's better to have it here.
+.circle-inline-loading-animation {
+  border: 2px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 2px solid #3498db;
+  width: 15px;
+  height: 15px;
+  -webkit-animation: loading-circle 2s linear infinite;
+  animation: loading-circle 2s linear infinite;
+}
+
+/* Safari */
+@-webkit-keyframes loading-circle {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-circle {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Custom scrollbar for ChatInbox / InboxPage
+.inbox-tab-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+.inbox-tab-scrollbar::-webkit-scrollbar-track {
+  margin-top: 5px;
+  margin-bottom: 2px;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3)
+}
+
+.inbox-tab-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #dee2e6;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+}
+
+.list-of-stats {
+  box-shadow: 0px -1px 10px 2px #040404;
+  padding-left: .5em;
+  padding-right: .5em;
+  padding-top: .05em;
+  padding-bottom: .15em;
+  margin-top: .5em;
+  margin-bottom: .5em;
+  text-shadow: 0 0 2px #000000;
+  margin-left: .25em;
+  margin-right: .25em;
+  font-size: .9em;
+  color: #e2e2e2da;
+  border: 1px #ffffff00 solid;
+  border-radius: 10px;
+  width: 200px;
+  text-align: center;
+  height: auto;
+
+}
+
+// Text Box Styling for Tabs in the components in NewHomeTabs
+.tab-color {
+  color: #ffffff8c;
+
+  &:hover {
+    color: #fdf7ee;
+  }
+}
+
+.tab-textbox {
+  border: solid .15em;
+  border-radius: 1.75em;
+  border-color: rgba(243, 238, 238, 0.741);
+  font-size: .9em;
+  font-weight: 500;
+  // height: 9em;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.tab-textbox-inde {
+  border: solid .15em;
+  border-radius: 1.5em;
+  border-color: rgba(243, 238, 238, 0.741);
+  font-size: .9em;
+  font-weight: 500;
+  // height: 4.5em;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &:hover {
+    background-color: rgba(250, 250, 250, 0.2);
+  }
+}
+
+.tab-textbox-input {
+  font-size: .9em;
+  font-weight: 500;
+  // height: 4.5em;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: #f8f8f8;
+  text-wrap: balance;
+}
+
+.tab-textbox-hover-variation {
+  border: 0.15em solid #00000000;
+  border-radius: 1.75em;
+  font-size: .9em;
+  font-weight: 500;
+  box-shadow: #3d3c3c 1px 1px 10px 1px;
+  // height: 9em;
+  // overflow-y: auto;
+  // overflow-x: hidden;
+
+  &:hover {
+    background-color: rgba(250, 250, 250, 0.2);
+  }
+}
+
+.tab-textbox-buttons {
+  border: none;
+  color: #f8f8f8;
+  outline: none;
+  border-radius: 0px;
+  background-color: rgba(50, 50, 50, 0.1);
+}
+
+.animate-ask-a-gamer-status {
+  text-transform: uppercase;
+  background-image: linear-gradient(-225deg,
+      #ffffff 0%,
+      #4070b7 29%,
+      #ff1361 67%,
+      #fff800 100%);
+  background-size: auto auto;
+  background-clip: border-box;
+  background-size: 200% auto;
+  color: #fff;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textclip 2s linear infinite;
+  display: inline-block;
+}
+
+@keyframes textclip {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.ask-a-gamer-game-list-border {
+  border: 0.15em solid #00000000;
+  border-radius: 1.75em;
+  font-size: .9em;
+  font-weight: 500;
+  box-shadow: #3d3c3c 1px 1px 10px 1px;
+}
+
+.ask-a-gamer-nav-button.btn:before,
+
+.active>.page-link {
+  background-color: #457eff !important;
+}
+
+.page-link:hover {
+  background-color: #457eff !important;
+}
+
+.pagination {
+  margin-left: .5em !important;
+  margin-right: .5em !important;
+  margin-bottom: 0em !important;
+  margin-top: 0em !important
+}
+
+.chat-with-gamer-button.btn {
+  background-color: #1b9effe6;
+
+  &:hover {
+    background-color: #3b3b3bbf;
+  }
+}
+
+.standard-action-button.btn {
+  background-color: #888887e6;
+  text-shadow: black 0px 2px 2px;
+  text-wrap: balance;
+
+  &:hover {
+    background-color: #555555bf;
+  }
+}
+
+a.change-link-color-chat {
+  color: #ffdc2e !important;
+
+  &:hover {
+    color: beige !important;
+  }
+}
+
+// Gamer Matchmaker (Game Selected) Button for Demo Page - credit to Kshitij on codepen (https://codepen.io/Ks145/pen/MWGxbYr) for inspiration.
+@import url("https://fonts.googleapis.com/css?family=Raleway");
+
+:root {
+  --glow-color: hsl(186 100% 69%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Alternate Gamer Matchmaker Display Red - No Game Selected
+:root {
+  --glow-color-red: hsl(0deg 100% 75.52%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@keyframes faulty-flicker {
+  0% {
+    opacity: 0.1;
+  }
+
+  2% {
+    opacity: 0.1;
+  }
+
+  4% {
+    opacity: 0.5;
+  }
+
+  19% {
+    opacity: 0.5;
+  }
+
+  21% {
+    opacity: 0.1;
+  }
+
+  23% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.5;
+  }
+
+  83% {
+    opacity: 0.4;
+  }
+
+  87% {
+    opacity: 1;
+  }
+}
+
+@keyframes text-flicker {
+  0% {
+    opacity: 0.1;
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  8% {
+    opacity: 0.1;
+  }
+
+  9% {
+    opacity: 1;
+  }
+
+  12% {
+    opacity: 0.1;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 0.3;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.7;
+  }
+
+  72% {
+    opacity: 0.2;
+  }
+
+  77% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes border-flicker {
+  0% {
+    opacity: 0.1;
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  4% {
+    opacity: 0.1;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+// New AccountPage styling
+.account-profile-edit.btn {
+  border: none;
+  outline: none;
+  box-shadow: #3d3c3c 1px 1px 10px 1px;
+  background-color: #42b6ffa1;
+  border-radius: 20px;
+  margin-top: .5em;
+}
+
+.account-profile-edit.btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.account-profile-cancel.btn {
+  border: none;
+  outline: none;
+  box-shadow: #3d3c3c 1px 1px 10px 1px;
+  background-color: #ff4242a1;
+  border-radius: 20px;
+  margin-top: .5em;
+}
+
+.account-profile-cancel.btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+// SocialPage Styling
+
+// Animated Button for controling which Tabs to show.
+// Credit to Katherine Kato (https://codepen.io/kathykato/pen/gOOjgmP) for inspiration.
+@import url('https://fonts.googleapis.com/css?family=Rubik:700&display=swap');
+
+$animated-button-text: #382b22; // Updated variable name
+$light-pink: #fff0f0;
+$pink: #ffe9e9;
+$dark-pink: #f9c4d2;
+$pink-border: #b18597;
+$pink-shadow: #ffe3e2;
+
+* {
+  box-sizing: border-box;
+
+  &::before,
+  &::after {
+    box-sizing: border-box;
+  }
+}
+
+.animated-press-div {
+  font-family: 'Rubik', sans-serif;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.animated-press-button.btn {
+  /* Button styles */
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  outline: none;
+  border: 0;
+  vertical-align: middle;
+  text-decoration: none;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.animated-press-button.learn-more {
+  /* Existing button styles */
+  font-weight: 600;
+  color: #382b22;
+  text-transform: uppercase;
+  padding: 1.25em 2em;
+  background-color: #fff0f0;
+  border: 2px solid #b18597;
+  border-radius: 0.75em;
+  transform-style: preserve-3d;
+  transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background-color 150ms cubic-bezier(0, 0, 0.58, 1);
+  max-width: 140px;
+  max-height: 75px;
+  text-shadow: 1px 1px 2px #ada09fc2;
+}
+
+.animated-press-button.learn-more::before {
+  /* Pseudo-element styles */
+  position: absolute;
+  content: '';
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #f9c4d2;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+  transform: translate3d(0, 0.75em, -1em);
+  transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+}
+
+.animated-press-button.learn-more:hover {
+  /* Hover styles */
+  background-color: #ffe9e9;
+  transform: translate(0, 0.25em);
+}
+
+.animated-press-button.learn-more.pressed {
+  /* Pressed styles */
+  background-color: #f1adad;
+  transform: translateY(0.75em);
+  margin-top: -1.1em;
+}
+
+.animated-press-button.learn-more:active {
+  background-color: #e6cccc;
+  transform: translateY(0.75em);
+}
+
+.social-page-titles-styling {
+  color: #f1f1c3f5;
+  text-decoration: underline;
+  text-shadow: -1px -3px 2px #000000a1;
+}
+
+.social-page-modal-svg-icons {
+  border-radius: 50%;
+  height: 40px;
+  object-fit: cover;
+  width: 40px;
+}
+
+.other-usernames-color-styling-one {
+  color: rgb(142, 187, 255);
+  text-align: center;
+  text-shadow: rgb(0, 0, 0) 0px -3px 2px;
+  font-weight: 600;
+}
+
+.current-user-username-color-styling-one {
+  color: #f3df92;
+  text-align: center;
+  text-shadow: rgb(0, 0, 0) 0px -3px 2px;
+  font-weight: 600;
+}
+
+.group-full-text-display {
+  border-radius: 10px;
+  border: solid 0px #797979;
+  font-size: 1.5em;
+  color: #8eff8e;
+  padding: .5em;
+  width: 100%;
+  max-width: 500px;
+  margin-top: .5em;
+  text-align: center;
+}
+
+.shorten-chat-usernames {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 11ch;
+}
+
+.delete-lfg-post-warning-message {
+  text-align: center;
+  font-size: .9em;
+  color: #ffb7ab;
+  font-style: italic;
+  margin-bottom: 1em;
+}
+
+.social-personal-chat-dropdown.btn {
+  background: rgba(76, 74, 74, .639);
+  margin-right: 1em !important;
+  font-weight: 550 !important;
+  color: #ed6058f5;
+}
+
+/* bouncing arrow (prefers-reduced-motion respected) */
+@keyframes arrowBounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(.35rem);
+  }
+
+  60% {
+    transform: translateY(.2rem);
+  }
+}
